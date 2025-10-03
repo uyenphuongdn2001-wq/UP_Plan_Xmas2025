@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 2025 Sales Planning Dashboard - HUNIGIFT</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 2px solid #e9ecef;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .control-section {
+            margin-bottom: 30px;
+        }
+
+        .control-section h3 {
+            font-size: 18px;
+            color: #495057;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #dee2e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .current-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .results-panel {
+            padding: 30px;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .metric-card.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .metric-card.tertiary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .metric-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-card .change {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .chart-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .chart-section h3 {
+            font-size: 18px;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .niche-table {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .niche-table h3 {
+            font-size: 18px;
+            color: #495057;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 400px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .positive {
+            color: #28a745;
+        }
+
+        .negative {
+            color: #dc3545;
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        .scenario-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-scenario {
+            padding: 10px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-scenario:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .niche-selector {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .niche-selector:hover {
+            border-color: #764ba2;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .niche-selector:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .comparison-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-section h3 {
+            font-size: 18px;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .year-column {
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .year-2024 {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .year-2025 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .year-column h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .year-2025 h4 {
+            color: white;
+        }
+
+        .comparison-metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .year-2024 .comparison-metric {
+            border-bottom-color: rgba(0,0,0,0.1);
+        }
+
+        .comparison-metric:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-metric .label {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .comparison-metric .value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .niche-detail-view {
+            display: none;
+        }
+
+        .niche-detail-view.active {
+            display: block;
+        }
+
+        .overview-view.hidden {
+            display: none;
+        }
+
+        .formula-section {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .formula-section h3 {
+            font-size: 18px;
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .formula-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .formula-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .formula-code {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            color: #495057;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+
+        .formula-example {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 8px;
+            padding-left: 10px;
+            border-left: 3px solid #dee2e6;
+        }
+
+        .toggle-formula-btn {
+            background: #ffc107;
+            color: #856404;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .toggle-formula-btn:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+        }
+
+        .formula-content {
+            display: none;
+        }
+
+        .formula-content.active {
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .control-panel {
+                border-right: none;
+                border-bottom: 2px solid #e9ecef;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🎄 Q4 2025 Sales Planning Dashboard</h1>
+            <p>Interactive What-If Analysis Tool | Adjust parameters to see real-time impact</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>🎯 Target Settings</h3>
+                    
+                    <div class="control-group">
+                        <label>Profit Calculation Method</label>
+                        <select id="profitMethod" class="niche-selector" style="margin-bottom: 15px;">
+                            <option value="stock">📦 Stock-based (Stock × Margin)</option>
+                            <option value="asin" selected>🎯 ASIN-based (2024 Profit/ASIN × 2025 ASINs)</option>
+                            <option value="target">💰 Target-based (Custom $/ASIN × 2025 ASINs)</option>
+                        </select>
+                        <div style="font-size: 11px; color: #6c757d; margin-top: 5px;">
+                            ASIN method: Uses actual 2024 performance<br>
+                            Target method: Set your own profit/ASIN goal
+                        </div>
+                    </div>
+
+                    <div class="control-group" id="targetProfitPerAsinGroup" style="display: none;">
+                        <label>Target Profit per ASIN ($)</label>
+                        <input type="range" id="targetProfitPerAsin" min="1000" max="8000" value="4000" step="100">
+                        <div class="value-display">
+                            <span>$1,000</span>
+                            <span class="current-value" id="targetProfitPerAsinValue">$4,000</span>
+                            <span>$8,000</span>
+                        </div>
+                        <div style="font-size: 11px; color: #6c757d; margin-top: 5px;">
+                            2024 avg was $2,397/ASIN
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Sell-Through %</label>
+                        <input type="range" id="sellThrough" min="50" max="100" value="80" step="5">
+                        <div class="value-display">
+                            <span>50%</span>
+                            <span class="current-value" id="sellThroughValue">80%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>🎄 Ornament Target ACOS %</label>
+                        <input type="range" id="ornamentAcos" min="15" max="45" value="35" step="0.5">
+                        <div class="value-display">
+                            <span>15%</span>
+                            <span class="current-value" id="ornamentAcosValue">35%</span>
+                            <span>45%</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>🥤 Tumbler Target ACOS %</label>
+                        <input type="range" id="tumblerAcos" min="15" max="50" value="44" step="0.5">
+                        <div class="value-display">
+                            <span>15%</span>
+                            <span class="current-value" id="tumblerAcosValue">44%</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>💰 Pricing Strategy</h3>
+                    
+                    <div class="control-group">
+                        <label>Ornament Price Range</label>
+                        <input type="range" id="ornamentPrice" min="9.99" max="24.99" value="14.99" step="0.50">
+                        <div class="value-display">
+                            <span>$9.99</span>
+                            <span class="current-value" id="ornamentPriceValue">$14.99</span>
+                            <span>$24.99</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Tumbler Price Range</label>
+                        <input type="range" id="tumblerPrice" min="14.99" max="29.99" value="19.99" step="0.50">
+                        <div class="value-display">
+                            <span>$14.99</span>
+                            <span class="current-value" id="tumblerPriceValue">$19.99</span>
+                            <span>$29.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🎯 Select Niche</h3>
+                    <select id="nicheSelector" class="niche-selector">
+                        <option value="all">📊 All Niches Overview</option>
+                    </select>
+                    <div style="margin-top: 8px; font-size: 12px; color: #6c757d;">
+                        <span id="nicheCount">58</span> niches available
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>📊 Quick Scenarios</h3>
+                    <div class="scenario-buttons">
+                        <button class="btn-scenario" onclick="applyScenario('conservative')">Conservative</button>
+                        <button class="btn-scenario" onclick="applyScenario('base')">Base Plan</button>
+                        <button class="btn-scenario" onclick="applyScenario('aggressive')">Aggressive</button>
+                        <button class="btn-scenario" onclick="applyScenario('premium')">Premium</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <button class="btn-reset" onclick="resetToBase()">🔄 Reset to Base</button>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Tips:</strong><br>
+                    • ACOS optimization has highest leverage<br>
+                    • Price increases go mostly to profit<br>
+                    • Sell-through affects inventory risk
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <!-- Formula Section -->
+                <div class="formula-section">
+                    <button class="toggle-formula-btn" onclick="toggleFormulas()">
+                        📐 Show/Hide Calculation Formulas
+                    </button>
+                    <div id="formulaContent" class="formula-content">
+                        <h3>🧮 Calculation Formulas & Logic</h3>
+                        
+                        <div class="formula-item">
+                            <h4>1️⃣ Units to Sell</h4>
+                            <div class="formula-code">
+                                Units = Total Stock × Sell-Through %
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong> 83,148 stock × 80% = 66,518 units
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>2️⃣ Total Revenue</h4>
+                            <div class="formula-code">
+                                Revenue = (Ornament Stock × Sell-Through % × Ornament Price) + 
+                                         (Tumbler Stock × Sell-Through % × Tumbler Price)
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong><br>
+                                Ornament: 77,148 × 80% × $14.99 = $925,055<br>
+                                Tumbler: 6,000 × 80% × $19.99 = $95,952<br>
+                                Total: $1,021,007
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>3️⃣ PPC Spend (Separate ACOS by Product Type)</h4>
+                            <div class="formula-code">
+                                Ornament PPC = Ornament Revenue × Ornament ACOS % (target: 35%)<br>
+                                Tumbler PPC = Tumbler Revenue × Tumbler ACOS % (target: 44%)<br>
+                                Total PPC Spend = Ornament PPC + Tumbler PPC
+                            </div>
+                            <div class="formula-example">
+                                <strong>Why different ACOS?</strong> Tumbler has higher margin (65% vs 60%) and higher profit/unit ($4.19 vs $2.88), so can afford higher ACOS while staying profitable. 2024 actual: Tumbler ACOS was 44.1%.
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>4️⃣ Unit Margin (Gross Profit per Unit)</h4>
+                            <div class="formula-code">
+                                Ornament Margin = Price × 60% (assuming 40% COGS + FBA fees)<br>
+                                Tumbler Margin = Price × 65% (higher margin due to premium pricing)
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong><br>
+                                Ornament: $14.99 × 60% = $8.99/unit margin<br>
+                                Tumbler: $19.99 × 65% = $12.99/unit margin
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>5️⃣ Net Profit (2 Methods)</h4>
+                            <div class="formula-code">
+                                <strong>Method 1: Stock-based (Traditional)</strong><br>
+                                Net Profit = (Average Unit Margin × Total Units) - PPC Spend
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong><br>
+                                Weighted Avg Margin = (77,148 × $8.99 + 6,000 × $12.99) / 83,148 = $9.20<br>
+                                Gross Profit = $9.20 × 66,518 = $611,966<br>
+                                Net Profit = $611,966 - $254,231 = $357,735
+                            </div>
+                            <div class="formula-code" style="margin-top: 10px;">
+                                <strong>Method 2: ASIN-based (Recommended ✅)</strong><br>
+                                Target Profit 2025 = (2024 Profit / 2024 ASINs) × 2025 ASINs<br>
+                                <em>Uses actual performance per ASIN from historical data</em>
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example Golf Niche:</strong><br>
+                                2024: $41,437 profit / 6 ASINs = $6,906 per ASIN<br>
+                                2025: $6,906 × 9 ASINs = $62,156 target profit<br>
+                                <em>More accurate as it accounts for proven ASIN performance</em>
+                            </div>
+                            <div class="formula-code" style="margin-top: 10px;">
+                                <strong>Method 3: Target-based (Goal Setting 🎯)</strong><br>
+                                Target Profit 2025 = Custom $/ASIN × 2025 ASINs<br>
+                                <em>Set your own profit goal per ASIN (e.g., $4,000/ASIN)</em>
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example with $4,000/ASIN target:</strong><br>
+                                Golf niche: $4,000 × 9 ASINs = $36,000 target<br>
+                                Total brand: $4,000 × 96 ASINs = $384,000 target<br>
+                                <em>Useful for setting ambitious goals or conservative estimates</em>
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>6️⃣ Profit Margin %</h4>
+                            <div class="formula-code">
+                                Profit Margin = (Net Profit ÷ Total Revenue) × 100
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong> ($357,735 ÷ $1,021,007) × 100 = 35.0%
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>7️⃣ ROI (Return on Investment)</h4>
+                            <div class="formula-code">
+                                ROI = (Net Profit ÷ Total Cost) × 100<br>
+                                Total Cost = Units × Avg Cost per Unit (~$6 including COGS + shipping)
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong><br>
+                                Total Cost = 66,518 units × $6 = $399,108<br>
+                                ROI = ($357,735 ÷ $399,108) × 100 = 89.6%
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>8️⃣ Average ADS/ASIN (Advertising Spend per ASIN)</h4>
+                            <div class="formula-code">
+                                Avg ADS/ASIN = Total PPC Spend ÷ Total ASINs
+                            </div>
+                            <div class="formula-example">
+                                <strong>2024 Actual:</strong><br>
+                                Total PPC: $1,340,143 ÷ 747 ASINs = <strong>$1,794/ASIN</strong><br><br>
+                                <strong>Why this metric matters:</strong><br>
+                                • Shows average ad spend needed per ASIN to achieve target sales<br>
+                                • Higher ADS/ASIN + Higher Profit/ASIN = Winner ASIN<br>
+                                • Lower ADS/ASIN + Lower Profit/ASIN = Cut ASIN<br><br>
+                                <strong>Ornament vs Tumbler (2024):</strong><br>
+                                • Ornament: $1,340,143 × (742/747) ÷ 742 = ~$1,786/ASIN<br>
+                                • Tumbler: More ad intensive due to higher competition in drinkware category
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>9️⃣ ADS per Unit (Advertising Cost per Unit Sold)</h4>
+                            <div class="formula-code">
+                                Ornament ADS/Unit = Ornament PPC Spend ÷ Ornament Units Sold<br>
+                                Tumbler ADS/Unit = Tumbler PPC Spend ÷ Tumbler Units Sold
+                            </div>
+                            <div class="formula-example">
+                                <strong>2024 Actual Calculation:</strong><br>
+                                <strong>Ornament:</strong><br>
+                                • Total Ornament Revenue: $1,737,214 profit ÷ 35% margin ≈ $4.96M revenue<br>
+                                • Ornament PPC (est 26% ACOS): $4.96M × 26% ≈ $1,290,000<br>
+                                • Ornament Units: 602,723 units<br>
+                                • <strong>Ornament ADS/Unit = $1,290,000 ÷ 602,723 = $2.14/unit</strong><br><br>
+                                <strong>Tumbler:</strong><br>
+                                • Total Tumbler Revenue: $252,893<br>
+                                • Tumbler PPC (44.1% ACOS): $252,893 × 44.1% ≈ $111,526<br>
+                                • Tumbler Units: 12,651 units<br>
+                                • <strong>Tumbler ADS/Unit = $111,526 ÷ 12,651 = $8.82/unit</strong><br><br>
+                                <strong>Why Tumbler has higher ADS/Unit?</strong><br>
+                                • More competitive category (drinkware vs ornaments)<br>
+                                • Higher CPC (cost per click) in tumbler keywords<br>
+                                • But still profitable: $4.19 profit/unit - $8.82 ads/unit = Still need to factor in margin!
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>🔟 Monthly Distribution (2024 Historical Pattern)</h4>
+                            <div class="formula-code">
+                                October: 5.8% of Q4 total<br>
+                                November: 17.3% of Q4 total<br>
+                                December: 76.9% of Q4 total
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example:</strong> $1,021,007 revenue<br>
+                                Oct: $59,218 | Nov: $176,634 | Dec: $785,155
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>9️⃣ Niche-Specific Calculations</h4>
+                            <div class="formula-code">
+                                Same formulas as above, but applied to individual niche stock & pricing<br>
+                                Price = Use Tumbler price for Golf/Dad/Grandpa, Ornament price for others
+                            </div>
+                            <div class="formula-example">
+                                <strong>Example Golf Niche:</strong><br>
+                                Units: 14,359 stock × 80% = 11,487<br>
+                                Revenue: 11,487 × $19.99 = $229,643<br>
+                                Margin: $19.99 × 65% = $12.99/unit<br>
+                                Gross: 11,487 × $12.99 = $149,235<br>
+                                PPC: $229,643 × 24.9% = $57,181<br>
+                                Profit: $149,235 - $57,181 = $92,054
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>🎯 ASIN Performance Metrics</h4>
+                            <div class="formula-code">
+                                Avg Profit/ASIN = Total Profit ÷ Total ASINs<br>
+                                Avg ADS/ASIN = Total ADS Spend ÷ Total ASINs<br>
+                                Avg Revenue/ASIN = Total Revenue ÷ Total ASINs
+                            </div>
+                            <div class="formula-example">
+                                <strong>2024 Benchmarks:</strong><br>
+                                • 747 ASINs total<br>
+                                • Avg Profit/ASIN: $2,397<br>
+                                • Avg ADS/ASIN: $1,794<br>
+                                • Avg Revenue/ASIN: $6,847<br>
+                                <br>
+                                <strong>2025 Target:</strong><br>
+                                • 96 ASINs (focus strategy)<br>
+                                • Target same or better per-ASIN performance<br>
+                                • Use these metrics to evaluate new ASIN additions
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>9️⃣ Profit per Unit ($/Unit Sold)</h4>
+                            <div class="formula-code">
+                                🎄 Ornament Profit/Unit = Total Ornament Profit ÷ Total Ornament Units Sold<br>
+                                🥤 Tumbler Profit/Unit = Total Tumbler Profit ÷ Total Tumbler Units Sold
+                            </div>
+                            <div class="formula-example">
+                                <strong>2024 Actual Performance:</strong><br>
+                                🎄 Ornament: $2.88/unit<br>
+                                   • 742 ASINs sold 602,723 units → $1.74M profit<br>
+                                   • Avg 812 units/ASIN → $2,341 profit/ASIN<br>
+                                <br>
+                                🥤 Tumbler: $4.19/unit (45% higher!)<br>
+                                   • 5 ASINs sold 12,651 units → $53K profit<br>
+                                   • Avg 2,530 units/ASIN → $10,611 profit/ASIN<br>
+                                <br>
+                                <strong>💡 To reach $4,000 profit/ASIN:</strong><br>
+                                🎄 Ornament: Need to sell 1,388 units/ASIN (↑71% vs 2024)<br>
+                                🥤 Tumbler: Need to sell 954 units/ASIN (↓62% vs 2024 - already exceeding!)
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <h4>📌 Key Assumptions</h4>
+                            <div class="formula-code">
+                                • Base ACOS Target: 24.9% (improved from 2024's 26.2%)<br>
+                                • Ornament COGS + Fees: ~40% of price<br>
+                                • Tumbler COGS + Fees: ~35% of price<br>
+                                • Net margin: ~35% after all costs<br>
+                                • Monthly split based on 2024 actual: 5.8% / 17.3% / 76.9%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview View -->
+                <div id="overviewView" class="overview-view">
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Total Revenue</h4>
+                        <div class="value" id="totalRevenue">$0</div>
+                        <div class="change" id="revenueChange">vs. Base</div>
+                    </div>
+
+                    <div class="metric-card secondary">
+                        <h4>Net Profit</h4>
+                        <div class="value" id="netProfit">$0</div>
+                        <div class="change" id="profitChange">vs. Base</div>
+                    </div>
+
+                    <div class="metric-card tertiary">
+                        <h4>Profit Margin</h4>
+                        <div class="value" id="profitMargin">0%</div>
+                        <div class="change" id="marginChange">vs. Base</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>PPC Spend</h4>
+                        <div class="value" id="ppcSpend">$0</div>
+                        <div class="change" id="ppcChange">vs. Base</div>
+                    </div>
+
+                    <div class="metric-card secondary">
+                        <h4>Total ASINs</h4>
+                        <div class="value" id="totalAsins">96</div>
+                        <div class="change">2024: 747 ASINs</div>
+                    </div>
+
+                    <div class="metric-card tertiary">
+                        <h4>Avg Profit/ASIN</h4>
+                        <div class="value" id="avgProfitPerAsin">$0</div>
+                        <div class="change" id="profitPerAsinChange">2024: $2,397</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Avg ADS/ASIN</h4>
+                        <div class="value" id="avgAdsPerAsin">$0</div>
+                        <div class="change" id="adsPerAsinChange">2024: $1,794</div>
+                    </div>
+
+                    <div class="metric-card secondary">
+                        <h4>Avg Revenue/ASIN</h4>
+                        <div class="value" id="avgRevenuePerAsin">$0</div>
+                        <div class="change" id="revenuePerAsinChange">2024: $6,847</div>
+                    </div>
+
+                    <div class="metric-card tertiary">
+                        <h4>Blended ACOS</h4>
+                        <div class="value" id="targetAcos">0%</div>
+                        <div class="change" id="acosTargetChange">2024: 26.2%</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>💎 Ornament $/Unit</h4>
+                        <div class="value" id="ornamentProfitPerUnit">$2.88</div>
+                        <div class="change">2024: $2.88/unit</div>
+                    </div>
+
+                    <div class="metric-card secondary">
+                        <h4>🥤 Tumbler $/Unit</h4>
+                        <div class="value" id="tumblerProfitPerUnit">$4.19</div>
+                        <div class="change">2024: $4.19/unit</div>
+                    </div>
+
+                    <div class="metric-card tertiary">
+                        <h4>💎 Ornament ADS/Unit</h4>
+                        <div class="value" id="ornamentAdsPerUnit">$2.14</div>
+                        <div class="change">2024: $2.14/unit</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>🥤 Tumbler ADS/Unit</h4>
+                        <div class="value" id="tumblerAdsPerUnit">$8.82</div>
+                        <div class="change">2024: $8.82/unit</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-section">
+                    <h3>📈 Monthly Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>💰 Profit Sensitivity</h3>
+                    <div class="chart-container">
+                        <canvas id="sensitivityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Niches Table -->
+                <div class="niche-table">
+                    <h3>🏆 Top 15 Niches Performance</h3>
+                    <div class="table-wrapper">
+                        <table id="nichesTable">
+                            <thead>
+                                <tr>
+                                    <th>Niche</th>
+                                    <th>2025 ASINs</th>
+                                    <th>Target Profit</th>
+                                    <th>$/ASIN</th>
+                                    <th>ADS/ASIN</th>
+                                    <th>Margin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nichesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+                <!-- End Overview View -->
+
+                <!-- Niche Detail View -->
+                <div id="nicheDetailView" class="niche-detail-view">
+                    <div class="comparison-section">
+                        <h3 id="nicheDetailTitle">🎯 Niche Performance Analysis</h3>
+                        
+                        <div class="comparison-grid">
+                            <div class="year-column year-2024">
+                                <h4>📈 2024 Actual Performance</h4>
+                                <div class="comparison-metric">
+                                    <span class="label">Units Sold</span>
+                                    <span class="value" id="niche2024Units">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Total Revenue</span>
+                                    <span class="value" id="niche2024Revenue">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">PPC Spend</span>
+                                    <span class="value" id="niche2024PPC">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Net Profit</span>
+                                    <span class="value" id="niche2024Profit">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">ACOS</span>
+                                    <span class="value" id="niche2024ACOS">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Profit Margin</span>
+                                    <span class="value" id="niche2024Margin">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Avg Price</span>
+                                    <span class="value" id="niche2024Price">-</span>
+                                </div>
+                            </div>
+
+                            <div class="year-column year-2025">
+                                <h4>🎯 2025 Target Plan</h4>
+                                <div class="comparison-metric">
+                                    <span class="label">Units Target</span>
+                                    <span class="value" id="niche2025Units">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Target Revenue</span>
+                                    <span class="value" id="niche2025Revenue">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">PPC Budget</span>
+                                    <span class="value" id="niche2025PPC">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Target Profit</span>
+                                    <span class="value" id="niche2025Profit">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Target ACOS</span>
+                                    <span class="value" id="niche2025ACOS">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Target Margin</span>
+                                    <span class="value" id="niche2025Margin">-</span>
+                                </div>
+                                <div class="comparison-metric">
+                                    <span class="label">Target Price</span>
+                                    <span class="value" id="niche2025Price">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>📊 Niche Monthly Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="nicheMonthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>📈 Year-over-Year Comparison</h3>
+                        <div class="chart-container">
+                            <canvas id="nicheComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Niche Detail View -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base data
+        const baseData = {
+            totalStock: 83148,
+            avgPrice: 15.73,
+            avgUnitMargin: 9.41,
+            ornamentPrice: 14.99,
+            tumblerPrice: 19.99,
+            ornamentStock: 77148,
+            tumblerStock: 6000,
+            baseProfit: 361633,
+            totalAsins2024: 747,
+            totalAsins2025: 96,
+            avgProfitPerAsin2024: 2397,
+            avgAdsPerAsin2024: 1794,
+            avgRevenuePerAsin2024: 6847,
+            ornamentProfitPerUnit: 2.88,
+            tumblerProfitPerUnit: 4.19,
+            ornamentAdsPerUnit: 2.14,  // 2024 actual
+            tumblerAdsPerUnit: 8.82    // 2024 actual
+        };
+
+        // ASIN-based method data
+        const nicheAsinMethod = {"Golf":{"asins_2024":6,"profit_2024":41437,"profit_per_asin":6906,"asins_2025":3,"target_profit":20718},"Hanukkah":{"asins_2024":1,"profit_2024":15427,"profit_per_asin":15427,"asins_2025":2,"target_profit":30854},"Gnome":{"asins_2024":1,"profit_2024":10992,"profit_per_asin":10992,"asins_2025":2,"target_profit":21984},"Pregnancy Announcement":{"asins_2024":17,"profit_2024":106651,"profit_per_asin":6273,"asins_2025":3,"target_profit":18819},"Cheerleader":{"asins_2024":4,"profit_2024":9563,"profit_per_asin":2390,"asins_2025":4,"target_profit":9560},"Bicycle":{"asins_2024":5,"profit_2024":15123,"profit_per_asin":3024,"asins_2025":3,"target_profit":9072},"Engaged":{"asins_2024":30,"profit_2024":130289,"profit_per_asin":4342,"asins_2025":2,"target_profit":8684},"Ramen":{"asins_2024":1,"profit_2024":4334,"profit_per_asin":4334,"asins_2025":2,"target_profit":8668},"Boy":{"asins_2024":1,"profit_2024":3799,"profit_per_asin":3799,"asins_2025":2,"target_profit":7598},"Cruise Ship":{"asins_2024":2,"profit_2024":6632,"profit_per_asin":3316,"asins_2025":2,"target_profit":6632},"Hairdresser":{"asins_2024":2,"profit_2024":13230,"profit_per_asin":6615,"asins_2025":1,"target_profit":6615},"Snowman":{"asins_2024":2,"profit_2024":12768,"profit_per_asin":6384,"asins_2025":1,"target_profit":6384},"Sister":{"asins_2024":6,"profit_2024":17618,"profit_per_asin":2936,"asins_2025":2,"target_profit":5872},"Pizza":{"asins_2024":2,"profit_2024":5579,"profit_per_asin":2789,"asins_2025":2,"target_profit":5578},"Running":{"asins_2024":3,"profit_2024":16382,"profit_per_asin":5460,"asins_2025":1,"target_profit":5460},"Gamer":{"asins_2024":5,"profit_2024":25940,"profit_per_asin":5188,"asins_2025":1,"target_profit":5188},"Godmother":{"asins_2024":2,"profit_2024":9608,"profit_per_asin":4804,"asins_2025":1,"target_profit":4804},"Together":{"asins_2024":5,"profit_2024":21092,"profit_per_asin":4218,"asins_2025":1,"target_profit":4218},"Snowboard":{"asins_2024":3,"profit_2024":6190,"profit_per_asin":2063,"asins_2025":2,"target_profit":4126},"Bee":{"asins_2024":3,"profit_2024":5893,"profit_per_asin":1964,"asins_2025":2,"target_profit":3928},"Gymnastics":{"asins_2024":2,"profit_2024":7622,"profit_per_asin":3811,"asins_2025":1,"target_profit":3811},"Pickleball":{"asins_2024":5,"profit_2024":18566,"profit_per_asin":3713,"asins_2025":1,"target_profit":3713},"Cardinal":{"asins_2024":4,"profit_2024":7368,"profit_per_asin":1842,"asins_2025":2,"target_profit":3684},"Guitar":{"asins_2024":4,"profit_2024":14426,"profit_per_asin":3606,"asins_2025":1,"target_profit":3606},"Pet Memorial":{"asins_2024":3,"profit_2024":10439,"profit_per_asin":3479,"asins_2025":1,"target_profit":3479},"Cowboy Boot":{"asins_2024":1,"profit_2024":3446,"profit_per_asin":3446,"asins_2025":1,"target_profit":3446},"Christian":{"asins_2024":6,"profit_2024":20502,"profit_per_asin":3417,"asins_2025":1,"target_profit":3417},"Friends":{"asins_2024":34,"profit_2024":58042,"profit_per_asin":1707,"asins_2025":2,"target_profit":3414},"Airplane":{"asins_2024":2,"profit_2024":6511,"profit_per_asin":3255,"asins_2025":1,"target_profit":3255},"Dragonfly":{"asins_2024":3,"profit_2024":9668,"profit_per_asin":3222,"asins_2025":1,"target_profit":3222},"Travel":{"asins_2024":1,"profit_2024":3145,"profit_per_asin":3145,"asins_2025":1,"target_profit":3145},"Pickle":{"asins_2024":4,"profit_2024":6092,"profit_per_asin":1523,"asins_2025":2,"target_profit":3046},"Bear":{"asins_2024":3,"profit_2024":8503,"profit_per_asin":2834,"asins_2025":1,"target_profit":2834},"Espresso Martini":{"asins_2024":2,"profit_2024":5584,"profit_per_asin":2792,"asins_2025":1,"target_profit":2792},"Frog":{"asins_2024":3,"profit_2024":8282,"profit_per_asin":2760,"asins_2025":1,"target_profit":2760},"Soccer":{"asins_2024":3,"profit_2024":7810,"profit_per_asin":2603,"asins_2025":1,"target_profit":2603},"Taco":{"asins_2024":1,"profit_2024":2575,"profit_per_asin":2575,"asins_2025":1,"target_profit":2575},"Cactus":{"asins_2024":2,"profit_2024":4986,"profit_per_asin":2493,"asins_2025":1,"target_profit":2493},"Couple":{"asins_2024":5,"profit_2024":12250,"profit_per_asin":2450,"asins_2025":1,"target_profit":2450},"Swimmer":{"asins_2024":3,"profit_2024":7209,"profit_per_asin":2403,"asins_2025":1,"target_profit":2403},"Baking":{"asins_2024":4,"profit_2024":9604,"profit_per_asin":2401,"asins_2025":1,"target_profit":2401},"Fishing":{"asins_2024":3,"profit_2024":7121,"profit_per_asin":2373,"asins_2025":1,"target_profit":2373},"Butter":{"asins_2024":1,"profit_2024":2234,"profit_per_asin":2234,"asins_2025":1,"target_profit":2234},"Dad":{"asins_2024":3,"profit_2024":3071,"profit_per_asin":1023,"asins_2025":0,"target_profit":0},"Turtle":{"asins_2024":3,"profit_2024":5837,"profit_per_asin":1945,"asins_2025":1,"target_profit":1945},"ASL Sign":{"asins_2024":2,"profit_2024":3871,"profit_per_asin":1935,"asins_2025":1,"target_profit":1935},"Music Note":{"asins_2024":2,"profit_2024":3729,"profit_per_asin":1864,"asins_2025":1,"target_profit":1864},"Baby Girl":{"asins_2024":5,"profit_2024":8237,"profit_per_asin":1647,"asins_2025":1,"target_profit":1647},"Drum":{"asins_2024":2,"profit_2024":2516,"profit_per_asin":1258,"asins_2025":1,"target_profit":1258},"Beer":{"asins_2024":2,"profit_2024":2507,"profit_per_asin":1253,"asins_2025":1,"target_profit":1253},"Camera":{"asins_2024":2,"profit_2024":2460,"profit_per_asin":1230,"asins_2025":1,"target_profit":1230},"Violin":{"asins_2024":3,"profit_2024":3294,"profit_per_asin":1098,"asins_2025":1,"target_profit":1098},"Wine":{"asins_2024":3,"profit_2024":2788,"profit_per_asin":929,"asins_2025":1,"target_profit":929},"Funny":{"asins_2024":10,"profit_2024":8777,"profit_per_asin":877,"asins_2025":1,"target_profit":877},"Christmas":{"asins_2024":8,"profit_2024":6614,"profit_per_asin":826,"asins_2025":1,"target_profit":826},"Trumpet":{"asins_2024":3,"profit_2024":2247,"profit_per_asin":749,"asins_2025":1,"target_profit":749},"Grandpa":{"asins_2024":1,"profit_2024":627,"profit_per_asin":627,"asins_2025":0,"target_profit":0},"tumbler_B0D25W92JJ":{"asins_2024":1,"profit_2024":11229.85,"profit_per_asin":11229.85,"asins_2025":1,"target_profit":11229.85},"tumbler_B0D25XH9LB":{"asins_2024":1,"profit_2024":605.2,"profit_per_asin":605.2,"asins_2025":1,"target_profit":605.2},"tumbler_B0D25ZMH6W":{"asins_2024":1,"profit_2024":13651.08,"profit_per_asin":13651.08,"asins_2025":1,"target_profit":13651.08},"tumbler_B0D25W45LG":{"asins_2024":1,"profit_2024":17606.43,"profit_per_asin":17606.43,"asins_2025":1,"target_profit":17606.43},"tumbler_B0D25X4Y5X":{"asins_2024":1,"profit_2024":9961.76,"profit_per_asin":9961.76,"asins_2025":1,"target_profit":9961.76},"tumbler_B0DK4NT52K":{"asins_2024":1,"profit_2024":0,"profit_per_asin":0,"asins_2025":1,"target_profit":0}};
+
+        // Load all niches from JSON data
+        const allNiches = [{"name":"Engaged","name_display":"Engaged","product_type":"Ornament","stock":2000,"avgPrice":14.99,"data2024":{"units":117295,"revenue":372256,"ppcSpend":97531,"profit":130289,"acos":26.2,"margin":35.0,"avgPrice":3.17}},{"name":"Pregnancy Announcement","name_display":"Pregnancy Announcement","product_type":"Ornament","stock":2050,"avgPrice":14.99,"data2024":{"units":93758,"revenue":304719,"ppcSpend":79836,"profit":106651,"acos":26.2,"margin":35.0,"avgPrice":3.25}},{"name":"Friends","name_display":"Friends","product_type":"Ornament","stock":450,"avgPrice":14.99,"data2024":{"units":192901,"revenue":165835,"ppcSpend":43448,"profit":58042,"acos":26.2,"margin":35.0,"avgPrice":0.86}},{"name":"Gamer","name_display":"Gamer","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":16542,"revenue":74115,"ppcSpend":19418,"profit":25940,"acos":26.2,"margin":35.0,"avgPrice":4.48}},{"name":"Together","name_display":"Together","product_type":"Ornament","stock":1050,"avgPrice":14.99,"data2024":{"units":45070,"revenue":60263,"ppcSpend":15788,"profit":21092,"acos":26.2,"margin":35.0,"avgPrice":1.34}},{"name":"Christian","name_display":"Christian","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":22819,"revenue":58579,"ppcSpend":15347,"profit":20502,"acos":26.2,"margin":35.0,"avgPrice":2.57}},{"name":"Pickleball","name_display":"Pickleball","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":15698,"revenue":53047,"ppcSpend":13898,"profit":18566,"acos":26.2,"margin":35.0,"avgPrice":3.38}},{"name":"Sister","name_display":"Sister","product_type":"Ornament","stock":1550,"avgPrice":14.99,"data2024":{"units":34015,"revenue":50337,"ppcSpend":13188,"profit":17618,"acos":26.2,"margin":35.0,"avgPrice":1.48}},{"name":"Running","name_display":"Running","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":19612,"revenue":46806,"ppcSpend":12263,"profit":16382,"acos":26.2,"margin":35.0,"avgPrice":2.39}},{"name":"Hanukkah","name_display":"Hanukkah","product_type":"Ornament","stock":1500,"avgPrice":14.99,"data2024":{"units":2016,"revenue":44078,"ppcSpend":11548,"profit":15427,"acos":26.2,"margin":35.0,"avgPrice":21.86}},{"name":"Bicycle","name_display":"Bicycle","product_type":"Ornament","stock":1500,"avgPrice":14.99,"data2024":{"units":24140,"revenue":43211,"ppcSpend":11321,"profit":15123,"acos":26.2,"margin":35.0,"avgPrice":1.79}},{"name":"Guitar","name_display":"Guitar","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":8362,"revenue":41218,"ppcSpend":10799,"profit":14426,"acos":26.2,"margin":35.0,"avgPrice":4.93}},{"name":"Hairdresser","name_display":"Hairdresser","product_type":"Ornament","stock":800,"avgPrice":14.99,"data2024":{"units":2491,"revenue":37800,"ppcSpend":9903,"profit":13230,"acos":26.2,"margin":35.0,"avgPrice":15.17}},{"name":"Snowman","name_display":"Snowman","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":3970,"revenue":36481,"ppcSpend":9558,"profit":12768,"acos":26.2,"margin":35.0,"avgPrice":9.19}},{"name":"Couple","name_display":"Couple","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":23646,"revenue":35001,"ppcSpend":9170,"profit":12250,"acos":26.2,"margin":35.0,"avgPrice":1.48}},{"name":"Gnome","name_display":"Gnome","product_type":"Ornament","stock":1400,"avgPrice":14.99,"data2024":{"units":1961,"revenue":31405,"ppcSpend":8228,"profit":10992,"acos":26.2,"margin":35.0,"avgPrice":16.02}},{"name":"Pet Memorial","name_display":"Pet Memorial","product_type":"Ornament","stock":1050,"avgPrice":14.99,"data2024":{"units":18231,"revenue":29827,"ppcSpend":7814,"profit":10439,"acos":26.2,"margin":35.0,"avgPrice":1.64}},{"name":"Dragonfly","name_display":"Dragonfly","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":12419,"revenue":27623,"ppcSpend":7237,"profit":9668,"acos":26.2,"margin":35.0,"avgPrice":2.22}},{"name":"Godmother","name_display":"Godmother","product_type":"Ornament","stock":600,"avgPrice":14.99,"data2024":{"units":19100,"revenue":27454,"ppcSpend":7193,"profit":9608,"acos":26.2,"margin":35.0,"avgPrice":1.44}},{"name":"Baking","name_display":"Baking","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":29710,"revenue":27442,"ppcSpend":7189,"profit":9604,"acos":26.2,"margin":35.0,"avgPrice":0.92}},{"name":"Cheerleader","name_display":"Cheerleader","product_type":"Ornament","stock":1700,"avgPrice":14.99,"data2024":{"units":20650,"revenue":27324,"ppcSpend":7158,"profit":9563,"acos":26.2,"margin":35.0,"avgPrice":1.32}},{"name":"Funny","name_display":"Funny","product_type":"Ornament","stock":200,"avgPrice":14.99,"data2024":{"units":42540,"revenue":25079,"ppcSpend":6570,"profit":8777,"acos":26.2,"margin":35.0,"avgPrice":0.59}},{"name":"Bear","name_display":"Bear","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":23020,"revenue":24296,"ppcSpend":6365,"profit":8503,"acos":26.2,"margin":35.0,"avgPrice":1.06}},{"name":"Frog","name_display":"Frog","product_type":"Ornament","stock":350,"avgPrice":14.99,"data2024":{"units":20010,"revenue":23662,"ppcSpend":6199,"profit":8282,"acos":26.2,"margin":35.0,"avgPrice":1.18}},{"name":"Baby Girl","name_display":"Baby Girl","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":24778,"revenue":23534,"ppcSpend":6166,"profit":8237,"acos":26.2,"margin":35.0,"avgPrice":0.95}},{"name":"Soccer","name_display":"Soccer","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":17660,"revenue":22315,"ppcSpend":5846,"profit":7810,"acos":26.2,"margin":35.0,"avgPrice":1.26}},{"name":"Gymnastics","name_display":"Gymnastics","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":17540,"revenue":21779,"ppcSpend":5706,"profit":7622,"acos":26.2,"margin":35.0,"avgPrice":1.24}},{"name":"Cardinal","name_display":"Cardinal","product_type":"Ornament","stock":1400,"avgPrice":14.99,"data2024":{"units":11857,"revenue":21052,"ppcSpend":5515,"profit":7368,"acos":26.2,"margin":35.0,"avgPrice":1.78}},{"name":"Swimmer","name_display":"Swimmer","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":19570,"revenue":20598,"ppcSpend":5396,"profit":7209,"acos":26.2,"margin":35.0,"avgPrice":1.05}},{"name":"Fishing","name_display":"Fishing","product_type":"Ornament","stock":400,"avgPrice":14.99,"data2024":{"units":21490,"revenue":20347,"ppcSpend":5331,"profit":7121,"acos":26.2,"margin":35.0,"avgPrice":0.95}},{"name":"Cruise Ship","name_display":"Cruise Ship","product_type":"Ornament","stock":1400,"avgPrice":14.99,"data2024":{"units":18150,"revenue":18951,"ppcSpend":4965,"profit":6632,"acos":26.2,"margin":35.0,"avgPrice":1.04}},{"name":"Christmas","name_display":"Christmas","product_type":"Ornament","stock":450,"avgPrice":14.99,"data2024":{"units":43420,"revenue":18899,"ppcSpend":4951,"profit":6614,"acos":26.2,"margin":35.0,"avgPrice":0.44}},{"name":"Airplane","name_display":"Airplane","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":11920,"revenue":18605,"ppcSpend":4874,"profit":6511,"acos":26.2,"margin":35.0,"avgPrice":1.56}},{"name":"Snowboard","name_display":"Snowboard","product_type":"Ornament","stock":1300,"avgPrice":14.99,"data2024":{"units":19900,"revenue":17685,"ppcSpend":4633,"profit":6190,"acos":26.2,"margin":35.0,"avgPrice":0.89}},{"name":"Pickle","name_display":"Pickle","product_type":"Ornament","stock":1300,"avgPrice":14.99,"data2024":{"units":27370,"revenue":17405,"ppcSpend":4560,"profit":6092,"acos":26.2,"margin":35.0,"avgPrice":0.64}},{"name":"Bee","name_display":"Bee","product_type":"Ornament","stock":900,"avgPrice":14.99,"data2024":{"units":19470,"revenue":16839,"ppcSpend":4412,"profit":5893,"acos":26.2,"margin":35.0,"avgPrice":0.86}},{"name":"Turtle","name_display":"Turtle","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":22350,"revenue":16677,"ppcSpend":4369,"profit":5837,"acos":26.2,"margin":35.0,"avgPrice":0.75}},{"name":"Espresso Martini","name_display":"Espresso Martini","product_type":"Ornament","stock":700,"avgPrice":14.99,"data2024":{"units":9071,"revenue":15955,"ppcSpend":4180,"profit":5584,"acos":26.2,"margin":35.0,"avgPrice":1.76}},{"name":"Pizza","name_display":"Pizza","product_type":"Ornament","stock":800,"avgPrice":14.99,"data2024":{"units":15530,"revenue":15942,"ppcSpend":4176,"profit":5579,"acos":26.2,"margin":35.0,"avgPrice":1.03}},{"name":"Cactus","name_display":"Cactus","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":13380,"revenue":14247,"ppcSpend":3732,"profit":4986,"acos":26.2,"margin":35.0,"avgPrice":1.06}},{"name":"Golf","name_display":"Golf (Ornament)","product_type":"Ornament","stock":1700,"avgPrice":14.99,"data2024":{"units":3530,"revenue":12533,"ppcSpend":3283,"profit":4386,"acos":26.2,"margin":35.0,"avgPrice":3.55}},{"name":"Ramen","name_display":"Ramen","product_type":"Ornament","stock":900,"avgPrice":14.99,"data2024":{"units":8840,"revenue":12384,"ppcSpend":3244,"profit":4334,"acos":26.2,"margin":35.0,"avgPrice":1.4}},{"name":"ASL Sign","name_display":"ASL Sign","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":9800,"revenue":11060,"ppcSpend":2897,"profit":3871,"acos":26.2,"margin":35.0,"avgPrice":1.13}},{"name":"Boy","name_display":"Boy","product_type":"Ornament","stock":950,"avgPrice":14.99,"data2024":{"units":8990,"revenue":10854,"ppcSpend":2843,"profit":3799,"acos":26.2,"margin":35.0,"avgPrice":1.21}},{"name":"Music Note","name_display":"Music Note","product_type":"Ornament","stock":200,"avgPrice":14.99,"data2024":{"units":8890,"revenue":10654,"ppcSpend":2791,"profit":3729,"acos":26.2,"margin":35.0,"avgPrice":1.2}},{"name":"Cowboy Boot","name_display":"Cowboy Boot","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":7900,"revenue":9846,"ppcSpend":2579,"profit":3446,"acos":26.2,"margin":35.0,"avgPrice":1.25}},{"name":"Violin","name_display":"Violin","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":14970,"revenue":9411,"ppcSpend":2465,"profit":3294,"acos":26.2,"margin":35.0,"avgPrice":0.63}},{"name":"Travel","name_display":"Travel","product_type":"Ornament","stock":1000,"avgPrice":14.99,"data2024":{"units":9780,"revenue":8986,"ppcSpend":2354,"profit":3145,"acos":26.2,"margin":35.0,"avgPrice":0.92}},{"name":"Wine","name_display":"Wine","product_type":"Ornament","stock":800,"avgPrice":14.99,"data2024":{"units":20560,"revenue":7965,"ppcSpend":2087,"profit":2788,"acos":26.2,"margin":35.0,"avgPrice":0.39}},{"name":"Taco","name_display":"Taco","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":9010,"revenue":7357,"ppcSpend":1927,"profit":2575,"acos":26.2,"margin":35.0,"avgPrice":0.82}},{"name":"Drum","name_display":"Drum","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":8470,"revenue":7189,"ppcSpend":1883,"profit":2516,"acos":26.2,"margin":35.0,"avgPrice":0.85}},{"name":"Beer","name_display":"Beer","product_type":"Ornament","stock":600,"avgPrice":14.99,"data2024":{"units":12360,"revenue":7163,"ppcSpend":1876,"profit":2507,"acos":26.2,"margin":35.0,"avgPrice":0.58}},{"name":"Camera","name_display":"Camera","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":9440,"revenue":7030,"ppcSpend":1842,"profit":2460,"acos":26.2,"margin":35.0,"avgPrice":0.74}},{"name":"Trumpet","name_display":"Trumpet","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":9480,"revenue":6421,"ppcSpend":1682,"profit":2247,"acos":26.2,"margin":35.0,"avgPrice":0.68}},{"name":"Butter","name_display":"Butter","product_type":"Ornament","stock":500,"avgPrice":14.99,"data2024":{"units":7740,"revenue":6383,"ppcSpend":1672,"profit":2234,"acos":26.2,"margin":35.0,"avgPrice":0.82}},{"name":"tumbler_B0D25W92JJ","name_display":"Golf Dad Tumbler - B0D25W92JJ","product_type":"Tumbler","asin":"B0D25W92JJ","niche_tags":["Golf","Dad"],"stock":2729,"avgPrice":19.99,"data2024":{"units":2570,"revenue":51374.299999999996,"ppcSpend":22180.15,"profit":11229.85,"acos":43.173629616364614,"margin":21.858886641764464,"avgPrice":19.99}},{"name":"tumbler_B0D25XH9LB","name_display":"Golf Dad Tumbler - B0D25XH9LB","product_type":"Tumbler","asin":"B0D25XH9LB","niche_tags":["Golf","Dad"],"stock":2064,"avgPrice":19.99,"data2024":{"units":2162,"revenue":43218.38,"ppcSpend":27500.8,"profit":605.2,"acos":63.63218612081249,"margin":1.400330137316577,"avgPrice":19.99}},{"name":"tumbler_B0D25ZMH6W","name_display":"Golf Grandpa Tumbler - B0D25ZMH6W","product_type":"Tumbler","asin":"B0D25ZMH6W","niche_tags":["Golf","Grandpa"],"stock":2237,"avgPrice":19.990000000000002,"data2024":{"units":1814,"revenue":36261.86,"ppcSpend":9930.92,"profit":13651.08,"acos":27.3866812127122,"margin":37.64583504541687,"avgPrice":19.990000000000002}},{"name":"tumbler_B0D25W45LG","name_display":"Golf Tumbler - B0D25W45LG","product_type":"Tumbler","asin":"B0D25W45LG","niche_tags":["Golf"],"stock":4294,"avgPrice":19.99,"data2024":{"units":3645,"revenue":72863.54999999999,"ppcSpend":29778.57,"profit":17606.43,"acos":40.86895299501603,"margin":24.16356326311304,"avgPrice":19.99}},{"name":"tumbler_B0D25X4Y5X","name_display":"Golf Tumbler - B0D25X4Y5X","product_type":"Tumbler","asin":"B0D25X4Y5X","niche_tags":["Golf"],"stock":2715,"avgPrice":19.99,"data2024":{"units":2460,"revenue":49175.399999999994,"ppcSpend":22018.239999999998,"profit":9961.76,"acos":44.7749077790928,"margin":20.257608479036268,"avgPrice":19.99}},{"name":"tumbler_B0DK4NT52K","name_display":"Golf Tumbler - B0DK4NT52K","product_type":"Tumbler","asin":"B0DK4NT52K","niche_tags":["Golf"],"stock":320,"avgPrice":19.99,"data2024":{"units":0,"revenue":0,"ppcSpend":0,"profit":0,"acos":26.2,"margin":35.0,"avgPrice":19.99}}];
+        
+        // Separate into categories
+        const topNiches = allNiches.filter(n => n.stock > 0).slice(0, 15); // Top 15 with stock
+
+        let monthlyChart, sensitivityChart, nicheMonthlyChart, nicheComparisonChart;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateNicheSelector();
+            initializeCharts();
+            updateDashboard();
+            
+            // Add event listeners
+            document.getElementById('sellThrough').addEventListener('input', updateDashboard);
+            document.getElementById('ornamentAcos').addEventListener('input', updateDashboard);
+            document.getElementById('tumblerAcos').addEventListener('input', updateDashboard);
+            document.getElementById('ornamentPrice').addEventListener('input', updateDashboard);
+            document.getElementById('tumblerPrice').addEventListener('input', updateDashboard);
+            document.getElementById('profitMethod').addEventListener('change', function() {
+                toggleTargetProfitSlider();
+                updateDashboard();
+            });
+            document.getElementById('targetProfitPerAsin').addEventListener('input', updateDashboard);
+            document.getElementById('nicheSelector').addEventListener('change', handleNicheChange);
+        });
+
+        function toggleTargetProfitSlider() {
+            const method = document.getElementById('profitMethod').value;
+            const targetGroup = document.getElementById('targetProfitPerAsinGroup');
+            targetGroup.style.display = method === 'target' ? 'block' : 'none';
+        }
+
+        function populateNicheSelector() {
+            const selector = document.getElementById('nicheSelector');
+            const nichesWithStock = allNiches.filter(n => n.stock > 0);
+            
+            // Group by product type
+            const ornaments = nichesWithStock.filter(n => n.product_type === 'Ornament');
+            const tumblers = nichesWithStock.filter(n => n.product_type === 'Tumbler');
+            
+            // Add ornament options
+            if (ornaments.length > 0) {
+                const ornamentGroup = document.createElement('optgroup');
+                ornamentGroup.label = '🎄 Ornaments (' + ornaments.length + ')';
+                ornaments.forEach(niche => {
+                    const option = document.createElement('option');
+                    option.value = niche.name_display;
+                    option.textContent = niche.name_display;
+                    ornamentGroup.appendChild(option);
+                });
+                selector.appendChild(ornamentGroup);
+            }
+            
+            // Add tumbler options
+            if (tumblers.length > 0) {
+                const tumblerGroup = document.createElement('optgroup');
+                tumblerGroup.label = '🥤 Tumblers (' + tumblers.length + ')';
+                tumblers.forEach(niche => {
+                    const option = document.createElement('option');
+                    option.value = niche.name_display;
+                    option.textContent = niche.name_display;
+                    tumblerGroup.appendChild(option);
+                });
+                selector.appendChild(tumblerGroup);
+            }
+            
+            document.getElementById('nicheCount').textContent = nichesWithStock.length;
+        }
+
+        function updateDashboard() {
+            // Get values
+            const sellThrough = parseFloat(document.getElementById('sellThrough').value) / 100;
+            const ornamentAcos = parseFloat(document.getElementById('ornamentAcos').value) / 100;
+            const tumblerAcos = parseFloat(document.getElementById('tumblerAcos').value) / 100;
+            const ornamentPrice = parseFloat(document.getElementById('ornamentPrice').value);
+            const tumblerPrice = parseFloat(document.getElementById('tumblerPrice').value);
+
+            // Update displays
+            document.getElementById('sellThroughValue').textContent = (sellThrough * 100).toFixed(0) + '%';
+            document.getElementById('ornamentAcosValue').textContent = (ornamentAcos * 100).toFixed(1) + '%';
+            document.getElementById('tumblerAcosValue').textContent = (tumblerAcos * 100).toFixed(1) + '%';
+            document.getElementById('ornamentPriceValue').textContent = '$' + ornamentPrice.toFixed(2);
+            document.getElementById('tumblerPriceValue').textContent = '$' + tumblerPrice.toFixed(2);
+            
+            const targetProfitPerAsin = parseFloat(document.getElementById('targetProfitPerAsin').value);
+            document.getElementById('targetProfitPerAsinValue').textContent = '$' + targetProfitPerAsin.toLocaleString();
+
+            // Calculate metrics
+            const units = baseData.totalStock * sellThrough;
+            
+            // Calculate with actual price values
+            const ornamentRevenue = baseData.ornamentStock * sellThrough * ornamentPrice;
+            const tumblerRevenue = baseData.tumblerStock * sellThrough * tumblerPrice;
+            const revenue = ornamentRevenue + tumblerRevenue;
+            
+            // Calculate PPC spend separately for ornament and tumbler
+            const ornamentPpcSpend = ornamentRevenue * ornamentAcos;
+            const tumblerPpcSpend = tumblerRevenue * tumblerAcos;
+            const ppcSpend = ornamentPpcSpend + tumblerPpcSpend;
+            
+            // Calculate margins based on actual prices (assuming COGS ~40% of base price)
+            const ornamentMargin = ornamentPrice * 0.6; // 60% gross margin
+            const tumblerMargin = tumblerPrice * 0.65; // 65% gross margin for tumblers
+            const avgMargin = (ornamentMargin * baseData.ornamentStock + tumblerMargin * baseData.tumblerStock) / baseData.totalStock;
+            
+            const profit = (avgMargin * units) - ppcSpend;
+            const profitMargin = (profit / revenue) * 100;
+            
+            // Estimate costs for ROI
+            const totalCost = units * 6; // avg cost per unit
+            const roi = (profit / totalCost) * 100;
+
+            // Calculate per ASIN metrics
+            const totalAsins = baseData.totalAsins2025;
+            const avgProfitPerAsin = profit / totalAsins;
+            const avgAdsPerAsin = ppcSpend / totalAsins;
+            const avgRevenuePerAsin = revenue / totalAsins;
+            const currentAcos = (ppcSpend / revenue) * 100;
+            
+            // Calculate profit per unit (dynamic based on current settings with separate ACOS)
+            const ornamentUnits = baseData.ornamentStock * sellThrough;
+            const tumblerUnits = baseData.tumblerStock * sellThrough;
+            const ornamentProfit = (ornamentUnits * ornamentMargin) - (ornamentRevenue * ornamentAcos);
+            const tumblerProfit = (tumblerUnits * tumblerMargin) - (tumblerRevenue * tumblerAcos);
+            
+            const currentOrnamentProfitPerUnit = ornamentUnits > 0 ? ornamentProfit / ornamentUnits : 0;
+            const currentTumblerProfitPerUnit = tumblerUnits > 0 ? tumblerProfit / tumblerUnits : 0;
+            
+            // Calculate ADS per unit (advertising spend per unit sold)
+            const currentOrnamentAdsPerUnit = ornamentUnits > 0 ? ornamentPpcSpend / ornamentUnits : 0;
+            const currentTumblerAdsPerUnit = tumblerUnits > 0 ? tumblerPpcSpend / tumblerUnits : 0;
+
+            // Update metrics
+            document.getElementById('totalRevenue').textContent = formatCurrency(revenue);
+            document.getElementById('netProfit').textContent = formatCurrency(profit);
+            document.getElementById('profitMargin').textContent = profitMargin.toFixed(1) + '%';
+            document.getElementById('ppcSpend').textContent = formatCurrency(ppcSpend);
+            document.getElementById('totalAsins').textContent = totalAsins;
+            document.getElementById('avgProfitPerAsin').textContent = formatCurrency(avgProfitPerAsin);
+            document.getElementById('avgAdsPerAsin').textContent = formatCurrency(avgAdsPerAsin);
+            document.getElementById('avgRevenuePerAsin').textContent = formatCurrency(avgRevenuePerAsin);
+            document.getElementById('targetAcos').textContent = currentAcos.toFixed(1) + '%';
+            
+            // Update profit per unit (dynamic values)
+            document.getElementById('ornamentProfitPerUnit').textContent = '$' + currentOrnamentProfitPerUnit.toFixed(2);
+            document.getElementById('tumblerProfitPerUnit').textContent = '$' + currentTumblerProfitPerUnit.toFixed(2);
+            
+            // Update ADS per unit (dynamic values)
+            document.getElementById('ornamentAdsPerUnit').textContent = '$' + currentOrnamentAdsPerUnit.toFixed(2);
+            document.getElementById('tumblerAdsPerUnit').textContent = '$' + currentTumblerAdsPerUnit.toFixed(2);
+
+            // Calculate changes vs base
+            const baseRevenue = 1088481.82;
+            const baseProfit = 361632.96;
+            const baseMargin = 33.2;
+            const basePPC = 269978.14;
+            const baseUnits = 66518;
+            const baseROI = 60.4;
+
+            updateChange('revenueChange', revenue, baseRevenue);
+            updateChange('profitChange', profit, baseProfit);
+            updateChange('marginChange', profitMargin, baseMargin, '%');
+            updateChange('ppcChange', ppcSpend, basePPC);
+            
+            // Update per ASIN comparisons
+            updateChange('profitPerAsinChange', avgProfitPerAsin, baseData.avgProfitPerAsin2024, '', 'vs 2024: ');
+            updateChange('adsPerAsinChange', avgAdsPerAsin, baseData.avgAdsPerAsin2024, '', 'vs 2024: ');
+            updateChange('revenuePerAsinChange', avgRevenuePerAsin, baseData.avgRevenuePerAsin2024, '', 'vs 2024: ');
+            updateChange('acosTargetChange', currentAcos, 26.2, '%', 'vs 2024: ');
+
+            // Update charts
+            updateMonthlyChart(revenue, ppcSpend, profit);
+            updateSensitivityChart();
+            updateNichesTable(sellThrough, ornamentPrice, tumblerPrice);
+        }
+
+        function handleNicheChange() {
+            const selectedNiche = document.getElementById('nicheSelector').value;
+            const overviewView = document.getElementById('overviewView');
+            const nicheDetailView = document.getElementById('nicheDetailView');
+
+            if (selectedNiche === 'all') {
+                overviewView.classList.remove('hidden');
+                nicheDetailView.classList.remove('active');
+            } else {
+                overviewView.classList.add('hidden');
+                nicheDetailView.classList.add('active');
+                updateNicheDetail(selectedNiche);
+            }
+        }
+
+        function updateNicheDetail(nicheName) {
+            const niche = allNiches.find(n => n.name_display === nicheName);
+            if (!niche) return;
+
+            const sellThrough = parseFloat(document.getElementById('sellThrough').value) / 100;
+            const ornamentAcos = parseFloat(document.getElementById('ornamentAcos').value) / 100;
+            const tumblerAcos = parseFloat(document.getElementById('tumblerAcos').value) / 100;
+            const ornamentPrice = parseFloat(document.getElementById('ornamentPrice').value);
+            const tumblerPrice = parseFloat(document.getElementById('tumblerPrice').value);
+            const profitMethod = document.getElementById('profitMethod').value;
+            const targetProfitPerAsin = parseFloat(document.getElementById('targetProfitPerAsin').value);
+
+            // Determine price and ACOS based on product type
+            const isTumbler = niche.product_type === 'Tumbler';
+            const currentPrice = isTumbler ? tumblerPrice : ornamentPrice;
+            const acos = isTumbler ? tumblerAcos : ornamentAcos;
+
+            // Update title
+            const productIcon = niche.product_type === 'Tumbler' ? '🥤' : '🎄';
+            const methodBadge = profitMethod === 'target' ? ' [Target Method]' : 
+                               profitMethod === 'asin' ? ' [ASIN Method]' : ' [Stock Method]';
+            document.getElementById('nicheDetailTitle').textContent = `${productIcon} ${niche.name_display} - Performance Analysis${methodBadge}`;
+
+            // 2024 Data
+            document.getElementById('niche2024Units').textContent = formatNumber(niche.data2024.units);
+            document.getElementById('niche2024Revenue').textContent = formatCurrency(niche.data2024.revenue);
+            document.getElementById('niche2024PPC').textContent = formatCurrency(niche.data2024.ppcSpend);
+            document.getElementById('niche2024Profit').textContent = formatCurrency(niche.data2024.profit);
+            document.getElementById('niche2024ACOS').textContent = niche.data2024.acos.toFixed(1) + '%';
+            document.getElementById('niche2024Margin').textContent = niche.data2024.margin.toFixed(1) + '%';
+            document.getElementById('niche2024Price').textContent = '$' + niche.avgPrice.toFixed(2);
+
+            // 2025 Targets - depends on method
+            let profit2025, units2025, revenue2025, ppc2025, profitMargin2025;
+            
+            const asinData = nicheAsinMethod[niche.name];
+            const asinsCount = asinData ? asinData.asins_2025 : 1;
+            
+            if (profitMethod === 'target') {
+                // Target method: Use custom $/ASIN
+                profit2025 = targetProfitPerAsin * asinsCount;
+                revenue2025 = profit2025 / (0.35 - (acos - 0.262));
+                ppc2025 = revenue2025 * acos;
+                units2025 = revenue2025 / currentPrice;
+                profitMargin2025 = (profit2025 / revenue2025) * 100;
+            } else if (profitMethod === 'asin' && asinData) {
+                // ASIN-based method
+                profit2025 = asinData.target_profit;
+                revenue2025 = profit2025 / (0.35 - (acos - 0.262));
+                ppc2025 = revenue2025 * acos;
+                units2025 = revenue2025 / currentPrice;
+                profitMargin2025 = (profit2025 / revenue2025) * 100;
+            } else {
+                // Stock-based method (original)
+                units2025 = niche.stock * sellThrough;
+                revenue2025 = units2025 * currentPrice;
+                ppc2025 = revenue2025 * acos;
+                const margin2025 = currentPrice * (isTumbler ? 0.65 : 0.6);
+                profit2025 = (units2025 * margin2025) - ppc2025;
+                profitMargin2025 = (profit2025 / revenue2025) * 100;
+            }
+
+            document.getElementById('niche2025Units').textContent = formatNumber(units2025);
+            document.getElementById('niche2025Revenue').textContent = formatCurrency(revenue2025);
+            document.getElementById('niche2025PPC').textContent = formatCurrency(ppc2025);
+            document.getElementById('niche2025Profit').textContent = formatCurrency(profit2025);
+            document.getElementById('niche2025ACOS').textContent = (acos * 100).toFixed(1) + '%';
+            document.getElementById('niche2025Margin').textContent = profitMargin2025.toFixed(1) + '%';
+            document.getElementById('niche2025Price').textContent = '$' + currentPrice.toFixed(2);
+
+            // Update charts
+            updateNicheMonthlyChart(revenue2025, ppc2025, profit2025);
+            updateNicheComparisonChart(niche, units2025, revenue2025, profit2025);
+        }
+
+        function formatCurrency(value) {
+            return '$' + (value / 1000).toFixed(0) + 'K';
+        }
+
+        function formatNumber(value) {
+            return Math.round(value).toLocaleString();
+        }
+
+        function updateChange(elementId, current, base, suffix = '', prefix = 'vs. Base: ') {
+            const change = ((current - base) / base) * 100;
+            const element = document.getElementById(elementId);
+            const sign = change >= 0 ? '+' : '';
+            const className = change >= 0 ? 'positive' : 'negative';
+            element.textContent = prefix + sign + change.toFixed(1) + '%' + suffix;
+            element.className = 'change ' + className;
+        }
+
+        function initializeCharts() {
+            // Monthly Chart
+            const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+            monthlyChart = new Chart(monthlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['October', 'November', 'December'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)'
+                    }, {
+                        label: 'PPC Spend',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(245, 87, 108, 0.8)'
+                    }, {
+                        label: 'Profit',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(79, 172, 254, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Sensitivity Chart
+            const sensitivityCtx = document.getElementById('sensitivityChart').getContext('2d');
+            sensitivityChart = new Chart(sensitivityCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Profit Impact',
+                        data: [],
+                        borderColor: 'rgb(102, 126, 234)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Niche Monthly Chart
+            const nicheMonthlyCtx = document.getElementById('nicheMonthlyChart').getContext('2d');
+            nicheMonthlyChart = new Chart(nicheMonthlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['October', 'November', 'December'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)'
+                    }, {
+                        label: 'Profit',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(79, 172, 254, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000).toFixed(0) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Niche Comparison Chart
+            const nicheComparisonCtx = document.getElementById('nicheComparisonChart').getContext('2d');
+            nicheComparisonChart = new Chart(nicheComparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Units', 'Revenue', 'Profit'],
+                    datasets: [{
+                        label: '2024 Actual',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(195, 207, 226, 0.8)'
+                    }, {
+                        label: '2025 Target',
+                        data: [0, 0, 0],
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateNicheMonthlyChart(revenue, ppc, profit) {
+            const oct = [revenue * 0.058, profit * 0.058];
+            const nov = [revenue * 0.173, profit * 0.173];
+            const dec = [revenue * 0.769, profit * 0.769];
+
+            nicheMonthlyChart.data.datasets[0].data = [oct[0], nov[0], dec[0]];
+            nicheMonthlyChart.data.datasets[1].data = [oct[1], nov[1], dec[1]];
+            nicheMonthlyChart.update();
+        }
+
+        function updateNicheComparisonChart(niche, units2025, revenue2025, profit2025) {
+            // Normalize for comparison
+            nicheComparisonChart.data.datasets[0].data = [
+                niche.data2024.units,
+                niche.data2024.revenue / 1000, // In thousands
+                niche.data2024.profit / 1000
+            ];
+            nicheComparisonChart.data.datasets[1].data = [
+                units2025,
+                revenue2025 / 1000,
+                profit2025 / 1000
+            ];
+            nicheComparisonChart.update();
+        }
+
+        function updateMonthlyChart(revenue, ppcSpend, profit) {
+            // Monthly split: Oct 5.8%, Nov 17.3%, Dec 76.9%
+            const oct = [revenue * 0.058, ppcSpend * 0.058, profit * 0.058];
+            const nov = [revenue * 0.173, ppcSpend * 0.173, profit * 0.173];
+            const dec = [revenue * 0.769, ppcSpend * 0.769, profit * 0.769];
+
+            monthlyChart.data.datasets[0].data = [oct[0], nov[0], dec[0]];
+            monthlyChart.data.datasets[1].data = [oct[1], nov[1], dec[1]];
+            monthlyChart.data.datasets[2].data = [oct[2], nov[2], dec[2]];
+            monthlyChart.update();
+        }
+
+        function updateSensitivityChart() {
+            const sellThrough = parseFloat(document.getElementById('sellThrough').value) / 100;
+            const ornamentAcos = parseFloat(document.getElementById('ornamentAcos').value) / 100;
+            const tumblerAcos = parseFloat(document.getElementById('tumblerAcos').value) / 100;
+            
+            // Calculate weighted average ACOS
+            const ornamentRevenue = baseData.ornamentStock * baseData.avgPrice;
+            const tumblerRevenue = baseData.tumblerStock * baseData.avgPrice;
+            const totalRevenue = ornamentRevenue + tumblerRevenue;
+            const weightedAcos = (ornamentRevenue * ornamentAcos + tumblerRevenue * tumblerAcos) / totalRevenue;
+            
+            // Generate sensitivity data for sell-through
+            const labels = [];
+            const data = [];
+            
+            for (let st = 0.5; st <= 1.0; st += 0.05) {
+                labels.push((st * 100).toFixed(0) + '%');
+                const units = baseData.totalStock * st;
+                const revenue = units * baseData.avgPrice;
+                const ppc = revenue * weightedAcos;
+                const profit = (baseData.avgUnitMargin * units) - ppc;
+                data.push(profit);
+            }
+
+            sensitivityChart.data.labels = labels;
+            sensitivityChart.data.datasets[0].data = data;
+            sensitivityChart.update();
+        }
+
+        function updateNichesTable(sellThrough, ornamentPrice, tumblerPrice) {
+            const tbody = document.getElementById('nichesTableBody');
+            tbody.innerHTML = '';
+            const ornamentAcos = parseFloat(document.getElementById('ornamentAcos').value) / 100;
+            const tumblerAcos = parseFloat(document.getElementById('tumblerAcos').value) / 100;
+            const profitMethod = document.getElementById('profitMethod').value;
+            const targetProfitPerAsin = parseFloat(document.getElementById('targetProfitPerAsin').value);
+
+            // Get niches with stock and calculate their ASIN counts
+            const nichesWithData = allNiches.filter(n => n.stock > 0).map(niche => {
+                const asinData = nicheAsinMethod[niche.name];
+                const asinsCount = asinData ? asinData.asins_2025 : 1; // Default to 1 if not found
+                return { ...niche, asinsCount };
+            });
+
+            // Calculate profit for each niche
+            const nichesWithProfit = nichesWithData.map(niche => {
+                const isTumbler = niche.product_type === 'Tumbler';
+                const currentPrice = isTumbler ? tumblerPrice : ornamentPrice;
+                const acos = isTumbler ? tumblerAcos : ornamentAcos;
+                
+                let profit, revenue, profitPerAsin, adsPerAsin, profitMargin;
+                
+                if (profitMethod === 'target') {
+                    // Target method: Use custom $/ASIN
+                    profit = targetProfitPerAsin * niche.asinsCount;
+                    revenue = profit / (0.35 - (acos - 0.262));
+                    profitPerAsin = targetProfitPerAsin;
+                    adsPerAsin = (revenue * acos) / niche.asinsCount;
+                    profitMargin = (profit / revenue) * 100;
+                } else if (profitMethod === 'asin' && nicheAsinMethod[niche.name]) {
+                    // ASIN method: Use 2024 performance
+                    const asinData = nicheAsinMethod[niche.name];
+                    profit = asinData.target_profit;
+                    profitPerAsin = asinData.profit_per_asin;
+                    revenue = profit / (0.35 - (acos - 0.262));
+                    adsPerAsin = (revenue * acos) / niche.asinsCount;
+                    profitMargin = (profit / revenue) * 100;
+                } else {
+                    // Stock method
+                    const units = niche.stock * sellThrough;
+                    revenue = units * currentPrice;
+                    const margin = currentPrice * (isTumbler ? 0.65 : 0.6);
+                    const ppc = revenue * acos;
+                    profit = (units * margin) - ppc;
+                    profitPerAsin = profit / niche.asinsCount;
+                    adsPerAsin = ppc / niche.asinsCount;
+                    profitMargin = (profit / revenue) * 100;
+                }
+
+                return { ...niche, profit, profitPerAsin, adsPerAsin, profitMargin };
+            });
+
+            // Sort by profit and take top 15
+            const topNichesData = nichesWithProfit.sort((a, b) => b.profit - a.profit).slice(0, 15);
+
+            topNichesData.forEach(niche => {
+                const productIcon = niche.product_type === 'Tumbler' ? '🥤' : '🎄';
+                const row = `
+                    <tr style="cursor: pointer;" onclick="selectNiche('${niche.name_display}')">
+                        <td><strong>${productIcon} ${niche.name_display}</strong></td>
+                        <td>${niche.asinsCount}</td>
+                        <td><strong>${formatCurrency(niche.profit)}</strong></td>
+                        <td>${formatCurrency(niche.profitPerAsin)}</td>
+                        <td>${formatCurrency(niche.adsPerAsin)}</td>
+                        <td>${niche.profitMargin.toFixed(1)}%</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function selectNiche(nicheDisplayName) {
+            document.getElementById('nicheSelector').value = nicheDisplayName;
+            handleNicheChange();
+        }
+
+        function applyScenario(scenario) {
+            const scenarios = {
+                conservative: { sellThrough: 60, acos: 28, ornamentPrice: 12.99, tumblerPrice: 17.99 },
+                base: { sellThrough: 80, acos: 24.9, ornamentPrice: 14.99, tumblerPrice: 19.99 },
+                aggressive: { sellThrough: 90, acos: 22, ornamentPrice: 14.99, tumblerPrice: 19.99 },
+                premium: { sellThrough: 70, acos: 25, ornamentPrice: 17.99, tumblerPrice: 24.99 }
+            };
+
+            const config = scenarios[scenario];
+            document.getElementById('sellThrough').value = config.sellThrough;
+            document.getElementById('acos').value = config.acos;
+            document.getElementById('ornamentPrice').value = config.ornamentPrice;
+            document.getElementById('tumblerPrice').value = config.tumblerPrice;
+            
+            updateDashboard();
+        }
+
+        function resetToBase() {
+            applyScenario('base');
+        }
+
+        function toggleFormulas() {
+            const formulaContent = document.getElementById('formulaContent');
+            formulaContent.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
